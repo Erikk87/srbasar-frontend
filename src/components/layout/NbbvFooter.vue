@@ -6,7 +6,7 @@
       Ein Angebot des
       <a href="https://www.nbbv.de" target="_blank" rel="noopener">Niedersächsisch-Bremischen Basketballverbands e.V.</a>
     </p>
-    <p v-if="infoUrl">
+    <p>
       Maßgeblich:
       <a :href="infoUrl" target="_blank" rel="noopener">Durchführungsbestimmungen und Anleitung</a>
     </p>
@@ -24,13 +24,12 @@
 </template>
 
 <script setup>
-const siteName = import.meta.env.VITE_SITE_NAME || 'NBBV-Spielebörse'
-const contactEmail = import.meta.env.VITE_CONTACT_EMAIL || 'support@nbbv.de'
-const contactHref = `mailto:${contactEmail}?subject=${encodeURIComponent(siteName)}`
-const imprintUrl = import.meta.env.VITE_IMPRINT_URL || 'https://www.nbbv.de/de/rechtliches/impressum/'
-const privacyUrl = import.meta.env.VITE_PRIVACY_URL || 'https://www.nbbv.de/de/rechtliches/datenschutz/'
+const contactEmail = 'support@nbbv.de'
+const contactHref = `mailto:${contactEmail}?subject=${encodeURIComponent('NBBV-Spielebörse')}`
+const imprintUrl = 'https://www.nbbv.de/de/rechtliches/impressum/'
+const privacyUrl = 'https://www.nbbv.de/de/rechtliches/datenschutz/'
 // Infoseite auf nbbv.de (Anleitung, Durchführungsbestimmungen)
-const infoUrl = import.meta.env.VITE_INFO_URL || ''
+const infoUrl = 'https://www.nbbv.de/de/sport/schiedsrichter_innen/sr-spielboerse/'
 </script>
 
 <style scoped>
