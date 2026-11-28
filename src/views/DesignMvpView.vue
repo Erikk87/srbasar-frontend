@@ -7,29 +7,14 @@
     <a class="skip-link" href="#mvp-main">Zum Inhalt springen</a>
 
     <div class="mvp-shell">
-      <NbbvHeader
-        v-if="nbbvHeader"
-        :name="siteName"
-        :sub="siteTagline"
-        :logo="siteLogo"
-        :logo-link="siteLogoLink"
-        :logo-alt="siteLogoAlt"
-      />
+      <NbbvHeader name="Spielebörse" sub="für Schiedsrichter:innen" :logo="siteLogo" />
       <main id="mvp-main" class="mvp-main">
         <section class="basar-page" aria-labelledby="basar-title">
-          <div
-            class="page-heading"
-            :class="{ 'page-heading--compact': compactHeading, 'page-heading--in-nbbv-header': nbbvHeader }"
-          >
-            <div v-if="compactHeading">
-              <h1 id="basar-title">{{ siteName }} <span class="page-heading-tagline">{{ siteTagline }}</span></h1>
+          <div class="page-heading page-heading--compact page-heading--in-nbbv-header">
+            <div>
+              <h1 id="basar-title">Spielebörse <span class="page-heading-tagline">für Schiedsrichter:innen</span></h1>
             </div>
-            <div v-else>
-              <p class="eyebrow">{{ siteTagline }}</p>
-              <h1 id="basar-title">Finde dein nächstes Spiel.</h1>
-              <p class="page-intro">Vereine stellen offene Spiele ein – übernehmen sie direkt.</p>
-            </div>
-            <Teleport to="#nbbv-header-actions" :disabled="!nbbvHeader" defer>
+            <Teleport to="#nbbv-header-actions" defer>
             <div class="refresh-controls">
               <label class="auto-update-toggle">
                 <input v-model="autoUpdateEnabled" type="checkbox" @change="toggleAutoUpdate" />
@@ -128,7 +113,6 @@
 
           <div class="results-heading">
             <div>
-              <p v-if="!compactHeading" class="eyebrow">Für dich ausgewählt</p>
               <h2>Offene Spiele <span class="result-count">{{ resultCount }}</span></h2>
               <p class="results-meta">Zuletzt aktualisiert {{ lastUpdated }}</p>
             </div>
@@ -431,82 +415,11 @@
 
       </main>
 
-      <NbbvFooter v-if="nbbvFooter" />
-      <footer v-else class="mvp-footer">
-        <div class="mvp-footer-inner">
-          <div class="mvp-footer-brand">
-            <strong>{{ siteName }}</strong>
-            <span>{{ siteTagline }}</span>
-          </div>
-          <nav class="mvp-footer-links" aria-label="Service und Rechtliches">
-            <a class="mvp-footer-link" :href="'mailto:' + contactEmail">
-              <font-awesome-icon :icon="['fas', 'envelope']" aria-hidden="true" />
-              Problem melden
-            </a>
-            <a v-if="imprintUrl" class="mvp-footer-link" :href="imprintUrl" target="_blank" rel="noopener noreferrer">Impressum</a>
-            <button v-else class="mvp-footer-link" type="button" @click="isImprintOpen = true">Impressum</button>
-            <a v-if="privacyUrl" class="mvp-footer-link" :href="privacyUrl" target="_blank" rel="noopener noreferrer">Datenschutz</a>
-            <button v-if="supportEnabled" class="mvp-footer-link" type="button" @click="isSupportOpen = true">
-              <font-awesome-icon :icon="['fas', 'heart']" aria-hidden="true" />
-              Unterstützen
-            </button>
-            <div class="mvp-footer-github" :class="{ 'is-open': isGithubTooltipOpen }">
-              <button
-                class="mvp-footer-link mvp-footer-github-trigger"
-                type="button"
-                aria-haspopup="true"
-                :aria-expanded="isGithubTooltipOpen"
-                aria-controls="mvp-github-links"
-                @click="isGithubTooltipOpen = !isGithubTooltipOpen"
-              >
-                <font-awesome-icon :icon="['fab', 'github']" aria-hidden="true" />
-                <span>GitHub</span>
-                <font-awesome-icon
-                  class="mvp-footer-github-chevron"
-                  :icon="['fas', 'chevron-down']"
-                  aria-hidden="true"
-                />
-              </button>
-              <div
-                id="mvp-github-links"
-                class="mvp-footer-github-tooltip"
-                :class="{ 'is-open': isGithubTooltipOpen }"
-                aria-label="GitHub-Repositories"
-              >
-                <span class="mvp-footer-github-title">Quellcode ansehen</span>
-                <a
-                  :href="githubFrontendUrl"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <span>Frontend</span>
-                  <font-awesome-icon :icon="['fas', 'arrow-up-right-from-square']" aria-hidden="true" />
-                </a>
-                <a
-                  :href="githubBackendUrl"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <span>Backend</span>
-                  <font-awesome-icon :icon="['fas', 'arrow-up-right-from-square']" aria-hidden="true" />
-                </a>
-              </div>
-            </div>
-          </nav>
-          <span class="mvp-footer-copyright">
-            © {{ copyrightYear }} {{ operatorName }}
-            <template v-if="showUpstreamCredit">
-              · basiert auf
-              <a href="https://github.com/dirkdrutschmann/srbasar-frontend" target="_blank" rel="noopener noreferrer">SR Basar</a>
-              von Dirk Drutschmann
-            </template>
-          </span>
-        </div>
-      </footer>
+      <NbbvFooter />
     </div>
 
     <button
-      v-if="!isFilterSheetOpen && !isRadiusPickerOpen && !selectedGame && !isImprintOpen && !isSupportOpen"
+      v-if="!isFilterSheetOpen && !isRadiusPickerOpen && !selectedGame"
       class="mobile-filter-fab"
       type="button"
       @click="isFilterSheetOpen = true"
@@ -518,79 +431,6 @@
 
     <Teleport to="body">
       <div class="design-mvp mvp-teleport-root">
-        <div v-if="isImprintOpen" class="modal-backdrop" @click.self="isImprintOpen = false">
-      <section class="legal-sheet" role="dialog" aria-modal="true" aria-labelledby="imprint-title">
-        <div class="sheet-header">
-          <div>
-            <p class="eyebrow">Rechtliche Hinweise</p>
-            <h2 id="imprint-title">Impressum</h2>
-          </div>
-          <button class="icon-button icon-button--subtle" type="button" aria-label="Impressum schließen" @click="isImprintOpen = false">
-            <font-awesome-icon :icon="['fas', 'xmark']" aria-hidden="true" />
-          </button>
-        </div>
-        <div class="legal-content">
-          <p><strong>Angaben gemäß § 5 DDG</strong><br />Dirk Drutschmann<br />Freiberuflicher Web-Entwickler (B.A. Medieninformatik)<br />Gabainstraße 11<br />12247 Berlin<br />Deutschland</p>
-          <p><strong>Kontakt</strong><br />E-Mail: <a href="mailto:mail@drutschmann.dev">mail@drutschmann.dev</a></p>
-          <p><strong>Steuerliche Angaben</strong><br />St.-Nr.: 17/046/09416</p>
-          <p><strong>Haftungsausschluss</strong><br />Die Inhalte dieser Website wurden mit größter Sorgfalt erstellt. Für Richtigkeit, Vollständigkeit und Aktualität wird keine Gewähr übernommen. Für externe Links ist ausschließlich deren jeweiliger Betreiber verantwortlich.</p>
-          <p class="legal-note"><strong>Cookies &amp; lokaler Speicher</strong><br />Keine zustimmungspflichtigen Tracking- oder Marketing-Cookies. Die Theme-Präferenz wird ausschließlich lokal im Browser gespeichert.</p>
-        </div>
-      </section>
-        </div>
-
-        <div v-if="isSupportOpen" class="modal-backdrop" @click.self="isSupportOpen = false">
-      <section class="support-sheet" role="dialog" aria-modal="true" aria-labelledby="support-title">
-        <div class="support-accent" aria-hidden="true"></div>
-        <div class="support-sheet-content">
-          <div class="sheet-header">
-            <div>
-              <p class="eyebrow">Projekt unterstützen</p>
-              <h2 id="support-title">Unterstützen</h2>
-            </div>
-            <button class="icon-button icon-button--subtle" type="button" aria-label="Unterstützen schließen" @click="isSupportOpen = false">
-              <font-awesome-icon :icon="['fas', 'xmark']" aria-hidden="true" />
-            </button>
-          </div>
-
-          <div class="support-intro">
-            <span class="support-intro-icon" aria-hidden="true">
-              <font-awesome-icon :icon="['fas', 'heart']" />
-            </span>
-            <div>
-              <h3>Hilf, den SR-Basar weiterzuentwickeln.</h3>
-              <p>Der SR-Basar soll offen und unkompliziert bleiben. Deine Unterstützung hilft bei Betrieb, Datenabrufen und der Weiterentwicklung.</p>
-            </div>
-          </div>
-
-          <div class="support-points" aria-label="Wofür deine Unterstützung hilft">
-            <div class="support-point">
-              <span class="support-point-icon" aria-hidden="true"><font-awesome-icon :icon="['fas', 'server']" /></span>
-              <span><strong>Betrieb sichern</strong><small>Server und laufende Kosten abdecken.</small></span>
-            </div>
-            <div class="support-point">
-              <span class="support-point-icon" aria-hidden="true"><font-awesome-icon :icon="['fas', 'wand-magic-sparkles']" /></span>
-              <span><strong>Weiterentwicklung ermöglichen</strong><small>Suche, Filter und Darstellung weiter verbessern.</small></span>
-            </div>
-          </div>
-
-          <p class="support-paypal-note">
-            <font-awesome-icon :icon="['fab', 'paypal']" aria-hidden="true" />
-            Die Unterstützung wird sicher über PayPal abgewickelt.
-          </p>
-        </div>
-
-        <div class="sheet-actions support-actions">
-          <button class="secondary-action" type="button" @click="isSupportOpen = false">Später</button>
-          <a class="primary-action" :href="paypalSupportUrl" target="_blank" rel="noopener noreferrer">
-            <font-awesome-icon :icon="['fab', 'paypal']" aria-hidden="true" />
-            Unterstützen
-            <font-awesome-icon :icon="['fas', 'arrow-up-right-from-square']" aria-hidden="true" />
-          </a>
-        </div>
-      </section>
-        </div>
-
         <div v-if="isFilterSheetOpen" class="modal-backdrop" @click.self="closeFilterSheet">
       <section class="filter-sheet" role="dialog" aria-modal="true" aria-labelledby="filter-title">
         <div class="sheet-handle" aria-hidden="true"></div>
@@ -917,31 +757,8 @@ import { compareGamesByDateVenueTime } from '@/utils/gameSorting.js'
 
 const DEFAULT_SORT_BY = 'date'
 const DEFAULT_SORT_DIRECTION = 'ASC'
-const githubFrontendUrl = import.meta.env.VITE_GITHUB_FRONTEND_URL || 'https://github.com/dirkdrutschmann/srbasar-frontend'
-const githubBackendUrl = import.meta.env.VITE_GITHUB_BACKEND_URL || 'https://github.com/dirkdrutschmann/srbasar-backend'
-const paypalSupportUrl = import.meta.env.VITE_PAYPAL_SUPPORT_URL || 'https://www.paypal.com/donate'
-// Betreiberangaben; ohne gesetzte Variablen gelten die Werte des Original-Projekts.
-const siteName = import.meta.env.VITE_SITE_NAME || 'SR Basar'
-const siteTagline = import.meta.env.VITE_SITE_TAGLINE || 'Spielbörse für Schiedsrichter'
-const operatorName = import.meta.env.VITE_OPERATOR_NAME || 'Dirk Drutschmann'
-const copyrightYear = new Date().getFullYear()
-const contactEmail = import.meta.env.VITE_CONTACT_EMAIL || 'problems@srbasar.de'
-// Externe Rechtstexte ersetzen das eingebaute Impressum
-const imprintUrl = import.meta.env.VITE_IMPRINT_URL || ''
-const privacyUrl = import.meta.env.VITE_PRIVACY_URL || ''
-const supportEnabled = import.meta.env.VITE_SUPPORT_ENABLED !== 'false'
-// Kompakter Seitenkopf: nur eine Zeile (Tagline als Überschrift), spart vertikalen Platz
-const compactHeading = import.meta.env.VITE_COMPACT_HEADING === 'true'
-// Hinweis auf das Original-Projekt, sobald jemand anderes die Instanz betreibt
-const showUpstreamCredit = operatorName !== 'Dirk Drutschmann'
-// Fork-Erweiterung: Fußzeile im Stil der übrigen NBBV-Dienste
-const nbbvFooter = import.meta.env.VITE_NBBV_FOOTER === 'true'
-// Logo im NBBV-Kopf; Dateiname relativ zum Basispfad (public/), z. B. "logo.png"
-const siteLogo = import.meta.env.VITE_SITE_LOGO ? import.meta.env.BASE_URL + import.meta.env.VITE_SITE_LOGO : ''
-const siteLogoLink = import.meta.env.VITE_SITE_LOGO_LINK || '/'
-const siteLogoAlt = import.meta.env.VITE_SITE_LOGO_ALT || siteName
-// Fork-Erweiterung: gemeinsamer Seitenkopf der NBBV-Dienste (NbbvHeader.vue) statt des eigenen
-const nbbvHeader = import.meta.env.VITE_NBBV_HEADER === 'true'
+// Logo im NBBV-Kopf (public/)
+const siteLogo = import.meta.env.BASE_URL + 'nbbv-logo.png'
 
 const quickFilters = [
   { id: 'nearby', label: 'In deiner Nähe', icon: ['fas', 'location-dot'] },
@@ -971,110 +788,7 @@ const tableColumns = [
   { id: 'distance', label: 'Entfernung', sortKey: 'distance', icon: ['fas', 'route'], sortable: true, locationOnly: true }
 ]
 
-const mockGames = [
-  {
-    id: 1,
-    date: '2026-09-12T10:00:00',
-    dateGroup: 'Dieses Wochenende',
-    weekday: 'Sa',
-    day: '12',
-    month: 'SEP',
-    time: '10:00',
-    startsIn: 'in 2 Tagen',
-    license: 'LSE+',
-    league: 'Regionalliga Herren',
-    homeTeam: 'SG Nord',
-    awayTeam: 'Basketball Löwen',
-    venue: 'Sporthalle Nord',
-    city: 'Braunschweig',
-    distance: '3,2 km',
-    distanceKm: 3.2,
-    gameType: 'Herren',
-    nearby: true,
-    accent: 'orange'
-  },
-  {
-    id: 2,
-    date: '2026-09-13T14:30:00',
-    dateGroup: 'Dieses Wochenende',
-    weekday: 'So',
-    day: '13',
-    month: 'SEP',
-    time: '14:30',
-    startsIn: 'in 3 Tagen',
-    license: 'LSD',
-    league: 'Oberliga Damen',
-    homeTeam: 'USC Braunschweig',
-    awayTeam: 'MTV Wolfenbüttel',
-    venue: 'Arena Süd',
-    city: 'Braunschweig',
-    distance: '8,7 km',
-    distanceKm: 8.7,
-    gameType: 'Damen',
-    nearby: true,
-    accent: 'blue'
-  },
-  {
-    id: 3,
-    date: '2026-09-19T16:00:00',
-    dateGroup: 'Nächste Woche',
-    weekday: 'Sa',
-    day: '19',
-    month: 'SEP',
-    time: '16:00',
-    startsIn: 'in 9 Tagen',
-    license: 'LSE',
-    league: 'Landesliga U18',
-    homeTeam: 'BC City',
-    awayTeam: 'TSV Rüningen',
-    venue: 'City Dome',
-    city: 'Salzgitter',
-    distance: '21,4 km',
-    distanceKm: 21.4,
-    gameType: 'Jugend',
-    nearby: false,
-    accent: 'violet'
-  },
-  {
-    id: 4,
-    date: '2026-09-20T11:30:00',
-    dateGroup: 'Nächste Woche',
-    weekday: 'So',
-    day: '20',
-    month: 'SEP',
-    time: '11:30',
-    startsIn: 'in 10 Tagen',
-    license: 'LSE',
-    league: 'Bezirksliga Herren',
-    homeTeam: 'Lehndorfer TSV',
-    awayTeam: 'SG Südheide',
-    venue: 'Sporthalle Nord',
-    city: 'Braunschweig',
-    distance: '5,1 km',
-    distanceKm: 5.1,
-    gameType: 'Herren',
-    nearby: true,
-    accent: 'green'
-  }
-].map((game, index) => {
-  const refereeData = {
-    sr1VereinName: game.homeTeam,
-    sr2VereinName: game.awayTeam,
-    sr1OffenAngeboten: true,
-    sr2OffenAngeboten: index === 0,
-    sr1: false,
-    sr2: index !== 0
-  }
-  return {
-    ...game,
-    accent: getDateAccent(new Date(game.date)),
-    refereeAssignments: getRefereeAssignments(refereeData),
-    isAtRisk: isGameAtRisk(refereeData)
-  }
-})
-
 const defaultFilters = {
-  source: 'Alle Quellen',
   date: 'Alle Termine',
   dateValue: '',
   league: 'Alle Ligen',
@@ -1096,7 +810,6 @@ const viewMode = ref('list')
 const isTableViewAvailable = ref(true)
 const effectiveViewMode = computed(() => isTableViewAvailable.value ? viewMode.value : 'cards')
 const previewMode = ref('success')
-const dataSourceMode = ref('live')
 const liveApiStatus = ref('idle')
 const liveApiError = ref('')
 const liveGames = ref([])
@@ -1110,9 +823,6 @@ const filterDropdownSearch = ref('')
 const filterDropdownSearchInput = ref(null)
 const filterDropdownPosition = reactive({ top: 0, left: 0, width: 0, maxHeight: 320 })
 const filterTriggerElements = new Map()
-const isImprintOpen = ref(false)
-const isSupportOpen = ref(false)
-const isGithubTooltipOpen = ref(false)
 const selectedGame = ref(null)
 const isRefreshing = ref(false)
 const lastUpdated = ref('wird geladen')
@@ -1139,16 +849,8 @@ const calendarWeekdays = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So']
 let liveQueryTimer = null
 let liveRequestSequence = 0
 
-const currentGames = computed(() => dataSourceMode.value === 'live' ? liveGames.value : mockGames)
-
-const atRiskCount = computed(() => dataSourceMode.value === 'live'
-  ? Number(liveAvailableFilters.value.atRiskCount) || 0
-  : mockGames.filter((game) => game.isAtRisk).length
-)
-const lseCount = computed(() => dataSourceMode.value === 'live'
-  ? Number(liveAvailableFilters.value.lseCount) || 0
-  : mockGames.filter((game) => game.license === 'LSE').length
-)
+const atRiskCount = computed(() => Number(liveAvailableFilters.value.atRiskCount) || 0)
+const lseCount = computed(() => Number(liveAvailableFilters.value.lseCount) || 0)
 const hasAtRiskGames = computed(() => atRiskCount.value > 0)
 const isLseFilterActive = computed(() => filters.license === 'LSE')
 const hasLseGames = computed(() => (
@@ -1162,10 +864,10 @@ const visibleQuickFilters = computed(() => quickFilters.filter((filter) => (
 )))
 
 const filterOptions = computed(() => {
-  const games = currentGames.value
+  const games = liveGames.value
   const uniqueValues = (values) => [...new Set(values.filter(Boolean))].sort((firstValue, secondValue) => firstValue.localeCompare(secondValue, 'de'))
   const apiFilters = liveAvailableFilters.value || {}
-  const liveOptions = (key, fallbackValues) => dataSourceMode.value === 'live' && Array.isArray(apiFilters[key])
+  const liveOptions = (key, fallbackValues) => Array.isArray(apiFilters[key])
     ? apiFilters[key]
     : fallbackValues
 
@@ -1269,56 +971,20 @@ function compareGames(firstGame, secondGame) {
   return (primaryDifference * direction) || compareDateAndVenue(firstGame, secondGame)
 }
 
-const filteredGames = computed(() => {
-  if (dataSourceMode.value === 'live') return liveGames.value
-
-  const searchTerm = search.value.trim().toLowerCase()
-  const results = mockGames.filter((game) => {
-    const searchableContent = [game.homeTeam, game.awayTeam, game.venue, game.city, game.league].join(' ').toLowerCase()
-    const matchesSearch = !searchTerm || searchableContent.includes(searchTerm)
-    const matchesDate = filters.date === defaultFilters.date
-      || (filters.date === 'Bestimmtes Datum' && (!filters.dateValue || getDateInputValue(new Date(game.date)) === filters.dateValue))
-      || game.dateGroup === filters.date
-    const matchesLeague = filters.league === defaultFilters.league || game.league === filters.league
-    const matchesDistrict = filters.district === defaultFilters.district || game.district === filters.district
-    const matchesVenue = !filters.venue.length || filters.venue.includes(game.venue)
-    const matchesLicense = filters.license === defaultFilters.license || game.license === filters.license
-    const matchesNearby = !filters.nearbyOnly || (
-      Number.isFinite(game.distanceKm)
-        ? game.distanceKm <= selectedRadiusKm.value
-        : game.nearby
-    )
-
-    const matchesRisk = !filters.atRiskOnly || game.isAtRisk
-    return matchesSearch && matchesDate && matchesLeague && matchesDistrict && matchesVenue && matchesLicense && matchesNearby && matchesRisk
-  })
-
-  return [...results].sort(compareGames)
-})
-
-const resultCount = computed(() => {
-  if (dataSourceMode.value === 'live' && Number.isFinite(Number(livePagination.value?.totalItems))) {
-    return Number(livePagination.value.totalItems)
-  }
-
-  return filteredGames.value.length
-})
+const resultCount = computed(() => (
+  Number.isFinite(Number(livePagination.value?.totalItems))
+    ? Number(livePagination.value.totalItems)
+    : liveGames.value.length
+))
 
 const totalPages = computed(() => {
-  if (dataSourceMode.value === 'live') {
-    const serverTotalPages = Number(livePagination.value?.totalPages)
-    if (Number.isInteger(serverTotalPages) && serverTotalPages > 0) return serverTotalPages
-  }
+  const serverTotalPages = Number(livePagination.value?.totalPages)
+  if (Number.isInteger(serverTotalPages) && serverTotalPages > 0) return serverTotalPages
 
   return Math.max(1, Math.ceil(resultCount.value / PAGE_SIZE))
 })
 
-const visibleGames = computed(() => {
-  if (dataSourceMode.value === 'live') return [...liveGames.value].sort(compareGames)
-
-  const startIndex = (currentPage.value - 1) * PAGE_SIZE
-  return filteredGames.value.slice(startIndex, startIndex + PAGE_SIZE)
-})
+const visibleGames = computed(() => [...liveGames.value].sort(compareGames))
 
 const paginationStart = computed(() => (
   resultCount.value ? (currentPage.value - 1) * PAGE_SIZE + 1 : 0
@@ -1354,7 +1020,6 @@ const paginationItems = computed(() => {
 })
 
 const liveQueryState = computed(() => ({
-  source: filters.source,
   search: search.value.trim(),
   date: filters.date,
   dateValue: filters.dateValue,
@@ -1374,7 +1039,6 @@ const liveQueryState = computed(() => ({
 
 watch(liveQueryState, () => {
   currentPage.value = 1
-  if (dataSourceMode.value !== 'live') return
 
   if (liveQueryTimer) window.clearTimeout(liveQueryTimer)
   liveQueryTimer = window.setTimeout(() => {
@@ -1414,7 +1078,6 @@ const activeFilterLabels = computed(() => {
   if (filters.license !== defaultFilters.license) labels.push({ key: 'license', label: filters.license })
   if (filters.nearbyOnly) labels.push({ key: 'nearbyOnly', label: 'In deiner Nähe · ' + selectedRadiusKm.value + ' km' })
   if (filters.atRiskOnly) labels.push({ key: 'atRiskOnly', label: 'Ausfall bedroht' })
-  if (filters.source !== defaultFilters.source) labels.push({ key: 'source', label: filters.source })
   return labels
 })
 
@@ -1435,19 +1098,6 @@ function getGameDate(game) {
   const [hours, minutes] = String(game.zeit || '00:00').split(':').map(Number)
   const fallbackDate = new Date(year, month - 1, day, hours || 0, minutes || 0)
   return Number.isNaN(fallbackDate.getTime()) ? null : fallbackDate
-}
-
-function getDateGroup(date) {
-  const today = new Date()
-  const todayStart = new Date(today.getFullYear(), today.getMonth(), today.getDate())
-  const gameDay = new Date(date.getFullYear(), date.getMonth(), date.getDate())
-  const dayDifference = Math.round((gameDay - todayStart) / 86400000)
-
-  if (dayDifference < 0) return 'Vergangen'
-  if (dayDifference <= 6 && [0, 5, 6].includes(gameDay.getDay())) return 'Dieses Wochenende'
-  if (dayDifference <= 6) return 'Diese Woche'
-  if (dayDifference <= 13) return 'Nächste Woche'
-  return 'Später'
 }
 
 function getDateAccent(date) {
@@ -1591,8 +1241,6 @@ function getLiveSortField() {
 
 function getLiveQueryParams() {
   const params = {
-    // NBBV: nur TeamSL-Spiele (Ballers Club wird hier nicht angeboten)
-    source: 'team-sl',
     ...getDateRangeForServer(),
     sortBy: userLocation.value || sortBy.value !== 'distance' ? getLiveSortField() : 'spieldatum',
     sortOrder: sortDirection.value
@@ -1712,10 +1360,8 @@ function normalizeLiveGame(game, index) {
 
   const normalized = {
     id: game.id || game.spielplanId || 'live-' + index,
-    source: game.source || 'team-sl',
     sourceId: game.spielplanId || null,
     date: date.toISOString(),
-    dateGroup: getDateGroup(date),
     weekday: dateParts.weekday,
     day: dateParts.day,
     month: dateParts.month,
@@ -1735,14 +1381,12 @@ function normalizeLiveGame(game, index) {
     distance: Number.isFinite(distanceKm) ? formatDistanceKm(distanceKm) : 'Entfernung unbekannt',
     distanceKm,
     gameType: getGameType(game),
-    nearby: Number.isFinite(distanceKm) && distanceKm <= selectedRadiusKm.value,
     accent: getDateAccent(date)
   }
   return normalized
 }
 
 async function loadLiveGames() {
-  dataSourceMode.value = 'live'
   liveApiStatus.value = 'loading'
   liveApiError.value = ''
   previewMode.value = 'loading'
@@ -2005,7 +1649,7 @@ function startAutoUpdate() {
 
   resetCountdown()
   pollingInterval.value = window.setInterval(() => {
-    if (dataSourceMode.value !== 'live' || liveApiStatus.value === 'loading') return
+    if (liveApiStatus.value === 'loading') return
     refreshGames()
   }, AUTO_UPDATE_SECONDS * 1000)
 }
@@ -2065,40 +1709,21 @@ async function goToPage(page) {
   if (nextPage === currentPage.value) return
 
   currentPage.value = nextPage
-  if (dataSourceMode.value === 'live') await loadLiveGames()
+  await loadLiveGames()
 }
 
 async function refreshGames() {
-  if (dataSourceMode.value === 'live') {
-    isRefreshing.value = true
-    try {
-      await loadLiveGames()
-    } finally {
-      isRefreshing.value = false
-      resetCountdown()
-    }
-    return
-  }
-
   isRefreshing.value = true
-  previewMode.value = 'loading'
-  window.setTimeout(() => {
+  try {
+    await loadLiveGames()
+  } finally {
     isRefreshing.value = false
-    previewMode.value = 'success'
-    lastUpdated.value = 'gerade eben'
-  }, 650)
+    resetCountdown()
+  }
 }
 
 async function retryPreview() {
-  if (dataSourceMode.value === 'live') {
-    await loadLiveGames()
-    return
-  }
-
-  previewMode.value = 'loading'
-  window.setTimeout(() => {
-    previewMode.value = 'success'
-  }, 500)
+  await loadLiveGames()
 }
 
 function openGame(game) {
@@ -2112,9 +1737,6 @@ function closeGame() {
 function closeOverlays() {
   closeFilterSheet()
   isRadiusPickerOpen.value = false
-  isImprintOpen.value = false
-  isSupportOpen.value = false
-  isGithubTooltipOpen.value = false
   selectedGame.value = null
 }
 
@@ -2379,12 +2001,6 @@ onUnmounted(() => {
   font-weight: 500;
   letter-spacing: 0;
   white-space: nowrap;
-}
-
-.page-intro {
-  max-width: 34rem;
-  margin-bottom: 0;
-  font-size: var(--mvp-fs-base);
 }
 
 .eyebrow {
@@ -3509,154 +3125,6 @@ onUnmounted(() => {
   margin: 0 0 0 auto;
 }
 
-.mvp-footer {
-  border-top: 1px solid var(--mvp-border);
-  background: color-mix(in srgb, var(--mvp-surface) 78%, transparent);
-}
-
-.mvp-footer-inner {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.8rem 1.5rem;
-  width: 100%;
-  max-width: 1180px;
-  margin: 0 auto;
-  padding: 1rem;
-}
-
-.mvp-footer-brand {
-  display: grid;
-  gap: 0.12rem;
-}
-
-.mvp-footer-brand strong {
-  font-size: var(--mvp-fs-small);
-}
-
-.mvp-footer-brand span,
-.mvp-footer-copyright {
-  color: var(--mvp-text-faint);
-  font-size: var(--mvp-fs-small);
-}
-
-.mvp-footer-links {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.7rem;
-}
-
-.mvp-footer-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.32rem;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: var(--mvp-text-soft);
-  font-size: var(--mvp-fs-small);
-  font-weight: 700;
-  text-decoration: none;
-  transition: color 0.2s ease;
-}
-
-.mvp-footer-link:hover {
-  color: var(--mvp-brand);
-}
-
-.mvp-footer-github {
-  position: relative;
-}
-
-.mvp-footer-github-trigger {
-  cursor: pointer;
-  font: inherit;
-}
-
-.mvp-footer-github-chevron {
-  font-size: var(--mvp-fs-xs);
-  transition: transform 0.2s ease;
-}
-
-.mvp-footer-github.is-open .mvp-footer-github-chevron {
-  transform: rotate(180deg);
-}
-
-.mvp-footer-github-tooltip {
-  position: absolute;
-  right: 0;
-  bottom: calc(100% + 0.7rem);
-  z-index: 5;
-  display: grid;
-  min-width: 10rem;
-  gap: 0.15rem;
-  padding: 0.65rem;
-  border: 1px solid var(--mvp-border);
-  border-radius: 0.7rem;
-  background: var(--mvp-surface-solid);
-  box-shadow: 0 12px 30px rgba(11, 22, 39, 0.16);
-  opacity: 0;
-  pointer-events: none;
-  transform: translateY(0.25rem);
-  transition: opacity 0.18s ease, transform 0.18s ease;
-  visibility: hidden;
-}
-
-.mvp-footer-github-tooltip::after {
-  position: absolute;
-  right: 1.2rem;
-  bottom: -0.35rem;
-  width: 0.65rem;
-  height: 0.65rem;
-  border-right: 1px solid var(--mvp-border);
-  border-bottom: 1px solid var(--mvp-border);
-  background: var(--mvp-surface-solid);
-  content: '';
-  transform: rotate(45deg);
-}
-
-.mvp-footer-github:hover .mvp-footer-github-tooltip,
-.mvp-footer-github-tooltip.is-open {
-  opacity: 1;
-  pointer-events: auto;
-  transform: translateY(0);
-  visibility: visible;
-}
-
-.mvp-footer-github-title {
-  padding: 0.1rem 0.35rem 0.35rem;
-  color: var(--mvp-text-faint);
-  font-size: var(--mvp-fs-small);
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
-
-.mvp-footer-github-tooltip a {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1.2rem;
-  padding: 0.42rem 0.35rem;
-  border-radius: 0.4rem;
-  color: var(--mvp-text-soft);
-  font-size: var(--mvp-fs-small);
-  font-weight: 700;
-  text-decoration: none;
-}
-
-.mvp-footer-github-tooltip a:hover,
-.mvp-footer-github-tooltip a:focus-visible {
-  background: var(--mvp-brand-soft);
-  color: var(--mvp-brand);
-}
-
-.mvp-footer-github-tooltip a svg {
-  font-size: var(--mvp-fs-xs);
-}
-
 .modal-backdrop {
   position: fixed;
   z-index: 50;
@@ -3681,160 +3149,6 @@ onUnmounted(() => {
   background: var(--mvp-surface-solid);
   box-shadow: 0 -20px 70px rgba(11, 22, 39, 0.24);
   color: var(--mvp-text);
-}
-
-.legal-sheet {
-  position: relative;
-  width: 100%;
-  max-width: 34rem;
-  padding: 1.2rem 1rem 1rem;
-  border: 1px solid var(--mvp-border);
-  border-radius: 24px;
-  background: var(--mvp-surface-solid);
-  box-shadow: 0 20px 70px rgba(11, 22, 39, 0.24);
-  color: var(--mvp-text);
-}
-
-.legal-content {
-  display: grid;
-  gap: 0.9rem;
-  color: var(--mvp-text-soft);
-  font-size: var(--mvp-fs-base);
-}
-
-.legal-content p {
-  margin-bottom: 0;
-}
-
-.legal-content strong {
-  font-size: var(--mvp-fs-small);
-}
-
-.legal-content a {
-  color: var(--mvp-brand);
-  font-weight: 700;
-}
-
-.legal-note {
-  padding: 0.75rem;
-  border-radius: 11px;
-  background: var(--mvp-brand-soft);
-  color: var(--mvp-text-soft);
-  font-size: var(--mvp-fs-small);
-}
-
-.support-sheet {
-  position: relative;
-  width: 100%;
-  max-height: 92vh;
-  overflow-y: auto;
-  border: 1px solid var(--mvp-border);
-  border-radius: 24px;
-  background: var(--mvp-surface-solid);
-  box-shadow: 0 20px 70px rgba(11, 22, 39, 0.24);
-  color: var(--mvp-text);
-}
-
-.support-accent {
-  height: 0.35rem;
-  background: var(--mvp-brand);
-}
-
-.support-sheet-content {
-  padding: 1.2rem 1rem 0;
-}
-
-.support-intro {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.7rem;
-  padding: 0.9rem;
-  border: 1px solid rgba(var(--mvp-brand-rgb), 0.2);
-  border-radius: 14px;
-  background: var(--mvp-brand-soft);
-}
-
-.support-intro-icon {
-  display: inline-grid;
-  flex: 0 0 auto;
-  width: 2rem;
-  height: 2rem;
-  place-items: center;
-  border-radius: 10px;
-  background: var(--mvp-brand);
-  color: var(--mvp-on-brand);
-}
-
-.support-intro h3 {
-  margin-bottom: 0.28rem;
-  font-size: var(--mvp-fs-base);
-  letter-spacing: -0.025em;
-}
-
-.support-intro p {
-  margin-bottom: 0;
-  font-size: var(--mvp-fs-small);
-}
-
-.support-points {
-  display: grid;
-  gap: 0.55rem;
-  margin-top: 0.85rem;
-}
-
-.support-point {
-  display: flex;
-  align-items: center;
-  gap: 0.65rem;
-  padding: 0.62rem 0.7rem;
-  border: 1px solid var(--mvp-border);
-  border-radius: 11px;
-  background: var(--mvp-surface-muted);
-}
-
-.support-point-icon {
-  display: inline-grid;
-  flex: 0 0 auto;
-  width: 1.8rem;
-  height: 1.8rem;
-  place-items: center;
-  border-radius: 9px;
-  background: var(--mvp-blue-soft);
-  color: var(--mvp-blue);
-  font-size: var(--mvp-fs-small);
-}
-
-.support-point > span:last-child {
-  display: grid;
-  gap: 0.08rem;
-}
-
-.support-point strong {
-  font-size: var(--mvp-fs-small);
-}
-
-.support-point small {
-  color: var(--mvp-text-soft);
-  font-size: var(--mvp-fs-small);
-}
-
-.support-paypal-note {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.45rem;
-  margin: 1.15rem 0 0.2rem;
-  color: var(--mvp-text-faint);
-  font-size: var(--mvp-fs-small);
-  text-align: center;
-}
-
-.support-paypal-note svg {
-  color: var(--mvp-blue);
-}
-
-.support-actions {
-  padding: 0 1rem 1rem;
 }
 
 .filter-sheet {
@@ -4625,8 +3939,7 @@ onUnmounted(() => {
 
   .filter-sheet,
   .radius-sheet,
-  .game-detail-sheet,
-  .support-sheet {
+  .game-detail-sheet {
     max-width: 34rem;
     border-radius: 24px;
   }
@@ -4724,21 +4037,6 @@ onUnmounted(() => {
   .sort-control select {
     flex: 1;
     min-width: 0;
-  }
-
-  .mvp-footer-inner {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-
-  .mvp-footer-github-tooltip {
-    right: auto;
-    left: 0;
-  }
-
-  .mvp-footer-github-tooltip::after {
-    right: auto;
-    left: 1.2rem;
   }
 }
 
