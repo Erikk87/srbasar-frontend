@@ -73,6 +73,23 @@
     margin-left: auto;
 }
 
+/* ── Umgebungsband über dem Kopf (nur Dev und lokal, per shared/header.js) ── */
+.umgebungsband {
+    padding: 4px 12px;
+    background: var(--nbbv-note-bg);
+    border-bottom: 1px solid var(--nbbv-note-line);
+    color: var(--nbbv-note-text);
+    font-size: var(--nbbv-fs-small);
+    font-weight: 600;
+    text-align: center;
+}
+
+@media print {
+    .umgebungsband {
+        display: none;
+    }
+}
+
 /* ── Eingeklappt (beim Scrollen) ──────────────────────────────────────────── */
 .nbbv-header.is-condensed {
     --logo-img: 44px;

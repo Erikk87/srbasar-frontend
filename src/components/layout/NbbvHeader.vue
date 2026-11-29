@@ -1,5 +1,7 @@
 <template>
   <!-- Gemeinsamer Seitenkopf der NBBV-Dienste (styles/nbbv-header.css, Kopie aus nbbv-webservices) -->
+  <!-- Schmales Band über dem Kopf, solange es nicht die Produktion ist (wie shared/header.js) -->
+  <div v-if="umgebung" class="umgebungsband">{{ umgebung }}</div>
   <header class="nbbv-header" :class="{ 'is-condensed': isCondensed }">
     <div class="nbbv-header-inner">
       <a v-if="logo" class="nbbv-header-logo" :href="logoLink" target="_blank" rel="noopener">
@@ -24,6 +26,11 @@ defineProps({
   logoLink: { type: String, default: 'https://www.nbbv.de' },
   logoAlt: { type: String, default: 'Niedersächsisch-Bremischer Basketballverband e.V.' }
 })
+
+// Wie shared/header.js: lokal bzw. Dev (/dev/<dienst>/ auf derselben Domain) kennzeichnen
+const umgebung = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(window.location.hostname)
+  ? 'Lokal'
+  : window.location.pathname.startsWith('/dev/') ? 'Dev-Umgebung' : ''
 
 // Wie shared/header.js: Einbettung erkennen und beim Scrollen einklappen
 const isCondensed = ref(false)
