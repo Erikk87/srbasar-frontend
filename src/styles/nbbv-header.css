@@ -73,6 +73,33 @@
     margin-left: auto;
 }
 
+/* ── Angemeldete Person: Name, darunter Rolle, daneben „Abmelden“ ─────────── */
+.nbbv-header-person {
+    flex-wrap: nowrap;
+    gap: 12px;
+}
+
+.nbbv-header-wer {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    min-width: 0;
+    color: var(--nbbv-navy);
+    font-size: var(--nbbv-fs-small);
+    line-height: 1.2;
+    text-align: right;
+}
+
+.nbbv-header-rolle {
+    color: var(--nbbv-muted);
+}
+
+.nbbv-header-person > a,
+.nbbv-header-person > button {
+    flex: none;
+    margin: 0;
+}
+
 /* ── Umgebungsband über dem Kopf (nur Dev und lokal, per shared/header.js) ── */
 .umgebungsband {
     padding: 4px 12px;
@@ -154,6 +181,9 @@ html.embedded .nbbv-header-inner {
     .nbbv-header-actions {
         margin-left: 0;
         width: 100%;
+    }
+    .nbbv-header-person {
+        justify-content: flex-end;
     }
     /* Eingeklappt am Handy nur Bildmarke und Name */
     .nbbv-header.is-condensed .nbbv-header-sub,
