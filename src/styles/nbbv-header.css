@@ -182,13 +182,49 @@ html.embedded .nbbv-header-inner {
         margin-left: 0;
         width: 100%;
     }
-    .nbbv-header-person {
-        justify-content: flex-end;
+    /* Angemeldete Person bleibt neben dem Titel: Logo kleiner, Titel bricht um, lange Namen werden gekürzt */
+    .nbbv-header:not(.is-condensed):has(.nbbv-header-person) {
+        --logo-img: 32px;
+        --logo-box: 32px;
+    }
+    .nbbv-header-inner:has(.nbbv-header-person) {
+        flex-wrap: nowrap;
+        gap: 8px;
+    }
+    .nbbv-header-inner:has(.nbbv-header-person) .nbbv-header-title {
+        min-width: min-content;
+    }
+    .nbbv-header-actions.nbbv-header-person {
+        flex: 0 1 auto;
+        width: auto;
+        min-width: 0;
+        margin-left: auto;
+        gap: 8px;
+    }
+    .nbbv-header-wer {
+        max-width: 32vw;
+    }
+    .nbbv-header-wer > * {
+        max-width: 100%;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+    .nbbv-header-wer > strong {
+        white-space: nowrap;
     }
     /* Eingeklappt am Handy nur Bildmarke und Name */
     .nbbv-header.is-condensed .nbbv-header-sub,
     .nbbv-header.is-condensed .nbbv-header-actions {
         display: none;
+    }
+}
+
+/* Sehr schmale Handys: Name und Rolle über „Abmelden“, weiter rechts neben dem Titel */
+@media (max-width: 359px) {
+    .nbbv-header-actions.nbbv-header-person {
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 4px;
     }
 }
 
