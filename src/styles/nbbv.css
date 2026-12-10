@@ -23,6 +23,13 @@
     --nbbv-danger-bg:  #fdecea;
     --nbbv-ok:         #1d6b35;
     --nbbv-ok-bg:      #e6f2ea;
+    --nbbv-white:      #fff;
+    --nbbv-warn:       #e8b400;
+    --nbbv-warn-bg:    #fff6d6;
+    --nbbv-info:       #1a5a96;
+    --nbbv-info-bg:    #e5effa;
+    --nbbv-violett:    #5b3a99;
+    --nbbv-violett-bg: #efeafa;
 
     /* Hinweise (Orange-Ton) */
     --nbbv-note-bg:    #fdf3e3;
@@ -37,6 +44,10 @@
     --nbbv-fs-xs:      0.75em;   /* nur Symbole (▼, ×) */
 
     --nbbv-radius:     5px;
+    --nbbv-radius-pill: 999px;   /* nur Markierungen (Pillen) */
+    --nbbv-shadow:     0 2px 12px rgba(0, 46, 72, 0.08);
+    --nbbv-shadow-lg:  0 6px 18px rgba(0, 46, 72, 0.18);
+    --nbbv-font-mono:  ui-monospace, "SF Mono", Menlo, Consolas, monospace;
     --nbbv-font:       "Source Sans 3", -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
 }
 
