@@ -3,8 +3,9 @@ import App from "./App.vue";
 import router from "./router";
 
 // Styles
-import "./styles/nbbv.css";
-import "./styles/nbbv-header.css";
+// Tokens und Seitenkopf: Kopie aus nbbv-webservices shared/ (scripts/design-sync.sh), Anpassungen in brand-nbbv.css
+import "./styles/nbbv/nbbv.css";
+import "./styles/nbbv/header.css";
 import "./styles/brand-nbbv.css";
 
 // Font Awesome

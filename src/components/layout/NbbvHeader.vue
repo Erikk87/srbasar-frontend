@@ -1,5 +1,5 @@
 <template>
-  <!-- Gemeinsamer Seitenkopf der NBBV-Dienste (styles/nbbv-header.css, Kopie aus nbbv-webservices) -->
+  <!-- Gemeinsamer Seitenkopf der NBBV-Dienste (styles/nbbv/header.css, Sync-Kopie aus nbbv-webservices) -->
   <!-- Schmales Band über dem Kopf, solange es nicht die Produktion ist (wie shared/header.js) -->
   <div v-if="umgebung" class="umgebungsband">{{ umgebung }}</div>
   <header class="nbbv-header" :class="{ 'is-condensed': isCondensed }">

@@ -10,6 +10,8 @@ Gemeinsame Konventionen für Texte und Design: CLAUDE.md im Repo Erikk87/nbbv-we
   (NBBV-Tokens, Schriftstufen `--mvp-fs-*`, kein Dunkelmodus, kein Ballers Club). Kein Merge von `upstream`;
   neue Funktionen von Dirk gezielt übernehmen (Logik ja, Design nein). Der User schaut selbst nach Neuem.
   Autor- und Lizenzangaben (CC BY-NC 4.0) nie entfernen.
-- `src/styles/nbbv.css` und `nbbv-header.css` sind Kopien aus nbbv-webservices `shared/`: dort ändern, hier nachziehen.
+- `src/styles/nbbv/` (Tokens, Seitenkopf, Schrift) ist eine Sync-Kopie aus nbbv-webservices `shared/`: dort ändern,
+  dann `npm run design:sync`; `npm run design:check` prüft (CI: Prüfsummen). Anpassungen der Spielebörse nur in
+  `brand-nbbv.css`. Kein Bootstrap (seit 2026-12 entfernt), keine `components.css` aus shared.
 - Vor dem Commit `npm test` (Lint, Tests, Build).
 - Texte in Du-Form, „Spielebörse“, „Schiedsrichter:innen“, „Team“. Antworten und Kommentare auf Deutsch.

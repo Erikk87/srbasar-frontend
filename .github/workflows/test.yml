@@ -22,6 +22,8 @@ jobs:
           cache: npm
       - run: npm ci --no-audit --no-fund
       - run: npm test
+      # Sync-Kopie des NBBV-Designs unverändert? (nbbv-webservices ist privat, daher nur die Prüfsummen)
+      - run: npm run design:check
       # Build wie auf Strato, damit Fehler vor dem Deploy auffallen
       - run: npx vite build --mode strato
         env:

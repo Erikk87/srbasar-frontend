@@ -11,6 +11,8 @@
     "lint": "eslint . --fix",
     "lint:check": "eslint .",
     "test:unit": "node --test",
+    "design:sync": "scripts/design-sync.sh",
+    "design:check": "scripts/design-sync.sh --pruefen",
     "test": "npm run lint:check && npm run test:unit && npm run build"
   },
   "dependencies": {

@@ -1,6 +1,19 @@
+/* GENERIERT aus nbbv-webservices/shared per design/sync.sh, nicht ändern */
 /*
- * Kopie von nbbv-webservices/shared/header.css (gemeinsamer Seitenkopf aller NBBV-Dienste).
- * Bei Änderungen dort hier nachziehen. Anpassungen für die Spielebörse stehen am Ende.
+ * Gemeinsamer Seitenkopf aller NBBV-Dienste (Meldeportal, SR-Abrechnung, Kalender-Abo, Spielplan-API-Doku,
+ * Spielebörse, Leistungssport). Quelle: nbbv-webservices shared/header.css, Kopien per design/sync.sh, nie in der Kopie ändern.
+ *
+ * Aufbau: [Logo → nbbv.de] [Name (fett) Zusatz (grau, kleiner)] … [Aktionen]
+ *
+ * Eigene Seite:  Logo links, Kopf läuft beim Scrollen mit und wird schmaler;
+ *                vom Logo bleibt dann nur die Bildmarke „NBBV“ (wie auf nbbv.de).
+ * Eingebettet:   (html.embedded, per shared/header.js) schlicht: gleicher Titel, aber ohne
+ *                Logo, ohne Leiste und ohne Mitlaufen – nbbv.de zeigt Logo und Navigation.
+ *
+ * Der Kopf ist so breit wie der Inhalt des Dienstes darunter und hat dieselben Seitenränder,
+ * damit Logo und Titel bündig mit Feldern und orangen Trennlinien stehen.
+ * Breite je Dienst über --nbbv-header-max (Standard 1600px wie .full-width-container im
+ * Meldeportal; SR-Abrechnung 900px wie .wrap, Spielebörse 1180px wie .mvp-main).
  */
 
 .nbbv-header {
@@ -121,7 +134,7 @@
 .nbbv-header.is-condensed {
     --logo-img: 44px;
     --logo-box: calc(44px * var(--logo-mark));
-    box-shadow: 0 2px 12px rgba(0, 46, 72, 0.08);
+    box-shadow: var(--nbbv-shadow);
 }
 
 .nbbv-header.is-condensed .nbbv-header-inner {
@@ -226,42 +239,4 @@ html.embedded .nbbv-header-inner {
         align-items: flex-end;
         gap: 4px;
     }
-}
-
-/* ── Anpassungen Spielebörse ───────────────────────────────────────────────────
-   Basis 16/15/14 px wie in den PHP-Diensten (hier ist body kleiner gesetzt).
-   Breite und Seitenränder wie .mvp-main, damit der Kopf bündig mit dem Inhalt steht. */
-.nbbv-header {
-    --nbbv-header-max: 1180px;
-    font-family: var(--nbbv-font);
-    font-size: 16px;
-}
-
-.nbbv-header-inner {
-    padding-right: 1rem;
-    padding-left: 1rem;
-}
-
-@media (min-width: 560px) {
-    .nbbv-header-inner { padding-right: 1.5rem; padding-left: 1.5rem; }
-}
-
-@media (min-width: 768px) {
-    .nbbv-header-inner { padding-right: 2rem; padding-left: 2rem; }
-}
-
-@media (min-width: 1024px) {
-    .nbbv-header-inner { padding-right: 2.5rem; padding-left: 2.5rem; }
-}
-
-@media (min-width: 1280px) {
-    .nbbv-header-inner { padding-right: 4rem; padding-left: 4rem; }
-}
-
-@media (max-width: 900px) {
-    .nbbv-header { font-size: 15px; }
-}
-
-@media (max-width: 600px) {
-    .nbbv-header { font-size: 14px; }
 }

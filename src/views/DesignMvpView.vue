@@ -1773,7 +1773,7 @@ onUnmounted(() => {
 
 <style scoped>
 .design-mvp {
-  /* NBBV-Farben und -Formen (Tokens aus styles/nbbv.css, Kopie von nbbv-webservices shared/nbbv.css).
+  /* NBBV-Farben und -Formen (Tokens aus styles/nbbv/nbbv.css, Sync-Kopie von nbbv-webservices shared/nbbv.css).
      Nur helles Design wie alle NBBV-Dienste; Seite transparent, damit sie im iFrame auf nbbv.de passt. */
   --mvp-font: var(--nbbv-font);
   /* Schriftstufen wie in allen NBBV-Diensten, in rem (Grundschrift 16/15/14px am html in brand-nbbv.css) */

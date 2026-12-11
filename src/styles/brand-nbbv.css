@@ -4,7 +4,8 @@
  * Ziel: gleiche Anmutung wie Meldeportal und SR-Abrechnung (nbbv-webservices):
  * hell, flach, 5px-Radius, Linien statt Schatten, Navy für Text und Aktionen,
  * Orange als Akzent und Gliederungslinie. Werte nach nbbv-webservices/shared/nbbv.css
- * und shared/components.css; Tokens --nbbv-* kommen aus styles/nbbv.css (Kopie).
+ * und shared/components.css; Tokens --nbbv-* und Seitenkopf kommen aus styles/nbbv/ (Sync-Kopie,
+ * scripts/design-sync.sh, nie von Hand ändern). Was die Spielebörse anders braucht, steht hier.
  *
  * Farben, Formen und Schriftstufen stehen seit 2026-09-29 direkt in DesignMvpView.vue
  * (--mvp-* aus den NBBV-Tokens); hier nur noch Ergänzungen. Die Selektoren sind
@@ -12,11 +13,12 @@
  */
 
 /* ── Schrift ───────────────────────────────────────────────────────────────────
-   Source Sans 3 selbst gehostet (SIL OFL), keine Anfragen an Dritte. Es gibt nur
-   400/600/700; die Bereiche ordnen Dirks Zwischenstärken (500, 650, 800) sauber zu. */
-@font-face { font-family: "Source Sans 3"; font-weight: 100 549; font-style: normal; font-display: swap; src: url("../assets/fonts/source-sans-3-400.woff2") format("woff2"); }
-@font-face { font-family: "Source Sans 3"; font-weight: 550 675; font-style: normal; font-display: swap; src: url("../assets/fonts/source-sans-3-600.woff2") format("woff2"); }
-@font-face { font-family: "Source Sans 3"; font-weight: 676 1000; font-style: normal; font-display: swap; src: url("../assets/fonts/source-sans-3-700.woff2") format("woff2"); }
+   Source Sans 3 selbst gehostet (SIL OFL), keine Anfragen an Dritte; Dateien aus der Sync-Kopie. Es gibt nur
+   400/600/700; die Bereiche ordnen Dirks Zwischenstärken (500, 650, 800) sauber zu (nbbv/nbbv.css
+   deklariert nur genau 400/600/700, die Bereiche hier gewinnen bei Zwischenwerten). */
+@font-face { font-family: "Source Sans 3"; font-weight: 100 549; font-style: normal; font-display: swap; src: url("nbbv/fonts/source-sans-3-400.woff2") format("woff2"); }
+@font-face { font-family: "Source Sans 3"; font-weight: 550 675; font-style: normal; font-display: swap; src: url("nbbv/fonts/source-sans-3-600.woff2") format("woff2"); }
+@font-face { font-family: "Source Sans 3"; font-weight: 676 1000; font-style: normal; font-display: swap; src: url("nbbv/fonts/source-sans-3-700.woff2") format("woff2"); }
 
 /* ── Grundregeln (früher aus Bootstrap-Reboot, Bootstrap ist seit 2026-12 raus) ──
    Nur, was die Ansicht sichtbar braucht (per Vorher/Nachher-Vergleich ermittelt);
@@ -203,4 +205,42 @@ html .design-mvp :focus-visible {
   html .design-mvp textarea {
     font-size: max(16px, 1em) !important;
   }
+}
+
+/* ── Seitenkopf: Anpassungen Spielebörse (ergänzt nbbv/header.css) ─────────────
+   Basis 16/15/14 px wie in den PHP-Diensten (hier ist body kleiner gesetzt).
+   Breite und Seitenränder wie .mvp-main, damit der Kopf bündig mit dem Inhalt steht. */
+.nbbv-header {
+    --nbbv-header-max: 1180px;
+    font-family: var(--nbbv-font);
+    font-size: 16px;
+}
+
+.nbbv-header-inner {
+    padding-right: 1rem;
+    padding-left: 1rem;
+}
+
+@media (min-width: 560px) {
+    .nbbv-header-inner { padding-right: 1.5rem; padding-left: 1.5rem; }
+}
+
+@media (min-width: 768px) {
+    .nbbv-header-inner { padding-right: 2rem; padding-left: 2rem; }
+}
+
+@media (min-width: 1024px) {
+    .nbbv-header-inner { padding-right: 2.5rem; padding-left: 2.5rem; }
+}
+
+@media (min-width: 1280px) {
+    .nbbv-header-inner { padding-right: 4rem; padding-left: 4rem; }
+}
+
+@media (max-width: 900px) {
+    .nbbv-header { font-size: 15px; }
+}
+
+@media (max-width: 600px) {
+    .nbbv-header { font-size: 14px; }
 }
