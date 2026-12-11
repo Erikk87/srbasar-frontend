@@ -11,6 +11,8 @@
     "lint": "eslint . --fix",
     "lint:check": "eslint .",
     "test:unit": "node --test",
+    "design:sync": "scripts/design-sync.sh",
+    "design:check": "scripts/design-sync.sh --pruefen",
     "test": "npm run lint:check && npm run test:unit && npm run build"
   },
   "dependencies": {
@@ -18,7 +20,6 @@
     "@fortawesome/free-solid-svg-icons": "^7.0.0",
     "@fortawesome/vue-fontawesome": "^3.1.1",
     "axios": "^1.11.0",
-    "bootstrap": "^5.3.7",
     "vue": "^3.5.18",
     "vue-router": "^4.5.1"
   },
