@@ -18,6 +18,50 @@
 @font-face { font-family: "Source Sans 3"; font-weight: 550 675; font-style: normal; font-display: swap; src: url("../assets/fonts/source-sans-3-600.woff2") format("woff2"); }
 @font-face { font-family: "Source Sans 3"; font-weight: 676 1000; font-style: normal; font-display: swap; src: url("../assets/fonts/source-sans-3-700.woff2") format("woff2"); }
 
+/* ── Grundregeln (früher aus Bootstrap-Reboot, Bootstrap ist seit 2026-12 raus) ──
+   Nur, was die Ansicht sichtbar braucht (per Vorher/Nachher-Vergleich ermittelt);
+   :where() hält die Gewichtung bei 0, die Stile der Ansicht gewinnen immer. */
+*,
+::before,
+::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--nbbv-font);
+  line-height: 1.4;
+  color: var(--nbbv-text);
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+  /* Schriftglättung wie bisher (stand im alten app.css am #app) */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+:where(h1, h2, h3, h4, h5, h6) {
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+:where(img, svg) {
+  vertical-align: middle;
+}
+
+:where(button, input, select, textarea) {
+  margin: 0;
+}
+
+:where(button, [type="button"], [type="reset"], [type="submit"]) {
+  -webkit-appearance: button;
+  appearance: button;
+}
+
+:where([type="search"]) {
+  -webkit-appearance: textfield;
+  appearance: textfield;
+}
+
 /* Nur helles Design, wie die übrigen NBBV-Dienste */
 :root {
   color-scheme: light;
@@ -143,22 +187,6 @@ html .design-mvp .risk-filter-toggle .toggle-track.is-active {
 html .design-mvp .auto-update-toggle input:checked + .auto-update-check {
   border-color: var(--mvp-heading);
   background: var(--mvp-heading);
-}
-
-/* ── Links: Navy, halbfett, Hover Orange ──────────────────────────────────── */
-html .design-mvp .mvp-footer {
-  background: transparent;
-}
-
-html .design-mvp .mvp-footer-link,
-html .design-mvp .mvp-footer-copyright a {
-  color: var(--mvp-heading);
-  font-weight: 600;
-}
-
-html .design-mvp .mvp-footer-link:hover,
-html .design-mvp .mvp-footer-copyright a:hover {
-  color: var(--mvp-brand);
 }
 
 /* Tastaturfokus in Markenorange */
