@@ -30,7 +30,7 @@ Nicht aus diesem Repo: `deploy-spieleboerse.yml` in nbbv-webservices baut `dev` 
 
 ## NBBV-eigene Dateien
 
-`.env.strato`, `src/components/layout/`, `src/styles/brand-nbbv.css`, `scripts/design-sync.sh` und `src/styles/nbbv/`
+`.env.strato`, `src/config/links.js` (Links aus dem Admin von nbbv-webservices), `src/components/layout/`, `src/styles/brand-nbbv.css`, `scripts/design-sync.sh` und `src/styles/nbbv/`
 (Tokens, Seitenkopf, Schrift: Sync-Kopie aus nbbv-webservices `shared/`, nie von Hand ändern; nachziehen mit
 `npm run design:sync`, prüfen mit `npm run design:check`).
 

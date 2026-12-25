@@ -4,16 +4,16 @@
   <footer class="nbbv-footer">
     <p>
       Ein Angebot des
-      <a href="https://www.nbbv.de" target="_blank" rel="noopener">Niedersächsisch-Bremischen Basketballverbands e.V.</a>
+      <a :href="links.website" target="_blank" rel="noopener">Niedersächsisch-Bremischen Basketballverbands e.V.</a>
     </p>
     <p>
       Maßgeblich:
-      <a :href="infoUrl" target="_blank" rel="noopener">Durchführungsbestimmungen und Anleitung</a>
+      <a :href="links.spieleboerse_regeln" target="_blank" rel="noopener">Durchführungsbestimmungen (PDF)</a>
     </p>
     <p>
-      <a :href="contactHref">Kontakt: {{ contactEmail }}</a>
-      · <a :href="imprintUrl" target="_blank" rel="noopener">Impressum</a>
-      · <a :href="privacyUrl" target="_blank" rel="noopener">Datenschutz</a>
+      <a :href="contactHref">Kontakt: {{ kontakt.support }}</a>
+      · <a :href="links.impressum" target="_blank" rel="noopener">Impressum</a>
+      · <a :href="links.datenschutz" target="_blank" rel="noopener">Datenschutz</a>
     </p>
     <p class="nbbv-footer-credit">
       Basiert auf
@@ -24,12 +24,10 @@
 </template>
 
 <script setup>
-const contactEmail = 'support@nbbv.de'
-const contactHref = `mailto:${contactEmail}?subject=${encodeURIComponent('NBBV-Spielebörse')}`
-const imprintUrl = 'https://www.nbbv.de/de/rechtliches/impressum/'
-const privacyUrl = 'https://www.nbbv.de/de/rechtliches/datenschutz/'
-// Infoseite auf nbbv.de (Anleitung, Durchführungsbestimmungen)
-const infoUrl = 'https://www.nbbv.de/de/sport/schiedsrichter_innen/sr-spielboerse/'
+import { computed } from 'vue'
+import { kontakt, links } from '@/config/links.js'
+
+const contactHref = computed(() => `mailto:${kontakt.support}?subject=${encodeURIComponent('NBBV-Spielebörse')}`)
 </script>
 
 <style scoped>
