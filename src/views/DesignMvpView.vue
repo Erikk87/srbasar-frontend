@@ -7,7 +7,7 @@
     <a class="skip-link" href="#mvp-main">Zum Inhalt springen</a>
 
     <div class="mvp-shell">
-      <NbbvHeader name="Spielebörse" sub="für Schiedsrichter:innen" :logo="siteLogo" />
+      <NbbvHeader name="Spielebörse" sub="für Schiedsrichter:innen" :logo="siteLogo" :logo-link="links.website" />
       <main id="mvp-main" class="mvp-main">
         <section class="basar-page" aria-labelledby="basar-title">
           <div class="page-heading page-heading--compact page-heading--in-nbbv-header">
@@ -46,6 +46,27 @@
             </div>
             </Teleport>
           </div>
+
+          <details class="help-panel">
+            <summary>
+              Anleitung und Durchführungsbestimmungen
+              <font-awesome-icon :icon="['fas', 'chevron-down']" aria-hidden="true" />
+            </summary>
+            <div class="help-panel-content">
+              <p>
+                <strong>Für Schiris:</strong> So übernimmst du ein Spiel, zeigt dir das
+                <a :href="links.video_spieleboerse" target="_blank" rel="noopener">Erklärvideo auf YouTube</a>.
+              </p>
+              <p>
+                <strong>Für Vereine:</strong> Wie ihr ein Spiel in TeamSL freigebt, steht in der
+                <a :href="links.spieleboerse_anleitung" target="_blank" rel="noopener">Anleitung für Vereine (PDF)</a>.
+              </p>
+              <p>
+                <strong>Regeln:</strong> Es gelten die
+                <a :href="links.spieleboerse_regeln" target="_blank" rel="noopener">Durchführungsbestimmungen (PDF)</a>.
+              </p>
+            </div>
+          </details>
 
           <section class="search-panel" aria-label="Spiele durchsuchen">
             <div class="search-row">
@@ -743,6 +764,7 @@
 import { computed, nextTick, onMounted, onUnmounted, reactive, ref, watch } from 'vue'
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
 import GamesService from '@/services/games.service.js'
+import { links } from '@/config/links.js'
 import RefereeAssignments from '@/components/games/RefereeAssignments.vue'
 import NbbvFooter from '@/components/layout/NbbvFooter.vue'
 import NbbvHeader from '@/components/layout/NbbvHeader.vue'
@@ -2171,6 +2193,56 @@ onUnmounted(() => {
   color: var(--mvp-text-faint);
   font-size: var(--mvp-fs-small);
   line-height: 1.1;
+}
+
+/* Wie .collapsible-* in nbbv-webservices/shared/components.css */
+.help-panel {
+  margin-bottom: 0.85rem;
+}
+
+.help-panel summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 10px 16px;
+  border: 1px solid var(--nbbv-line);
+  border-radius: var(--nbbv-radius);
+  background: var(--nbbv-soft);
+  color: var(--nbbv-navy);
+  font-weight: 600;
+  list-style: none;
+  cursor: pointer;
+}
+
+.help-panel summary::-webkit-details-marker {
+  display: none;
+}
+
+.help-panel summary:hover {
+  background: var(--nbbv-soft-2);
+}
+
+.help-panel[open] summary svg {
+  transform: rotate(180deg);
+}
+
+.help-panel-content {
+  padding: 10px 16px 0;
+}
+
+.help-panel-content p {
+  margin: 0 0 6px;
+  color: var(--mvp-text);
+}
+
+.help-panel-content a {
+  color: var(--nbbv-navy);
+  font-weight: 600;
+}
+
+.help-panel-content a:hover {
+  color: var(--nbbv-orange);
 }
 
 .search-panel {

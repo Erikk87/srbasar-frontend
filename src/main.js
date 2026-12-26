@@ -1,6 +1,7 @@
 import { createApp } from "vue";
 import App from "./App.vue";
 import router from "./router";
+import { linksLaden } from "./config/links.js";
 
 // Styles
 // Tokens und Seitenkopf: Kopie aus nbbv-webservices shared/ (scripts/design-sync.sh), Anpassungen in brand-nbbv.css
@@ -22,3 +23,6 @@ app.component("font-awesome-icon", FontAwesomeIcon);
 app.use(router);
 
 app.mount("#app");
+
+// Zentrale Links nachladen, bis dahin gelten die Ersatzadressen
+linksLaden();
